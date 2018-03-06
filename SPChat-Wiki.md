@@ -1,7 +1,0 @@
-### 개발 참고 링크
-##### WebRTC 기술 관련
-  - https://webrtc.org/
-  - https://webrtc.github.io/samples/
-##### WebRTC 서비스 참고용
-  - https://talky.io
-  - https://www.talk.gg/
