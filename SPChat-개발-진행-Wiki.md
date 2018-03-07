@@ -1,3 +1,11 @@
+### 개발 환경
+##### 관련 기술
+   - WebRTC
+##### 언어
+   - Javascript
+
+<br/>
+
 ### 개발 참고 링크
 ##### WebRTC 기술 관련
   - https://webrtc.org/
