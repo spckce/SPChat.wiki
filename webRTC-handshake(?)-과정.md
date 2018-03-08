@@ -9,3 +9,6 @@ A는 answer를 받아서 B의 정보 설정을 완료한다 (handshake 끝)
 이후에 실제 통신을 어떻게 할지 프로토콜 (UDP/TCP 둘다 사용가능하기때문에 정보가 둘다 가는것같음) 정보 교환한다 ICE 라는 framework 가 그런 잡다한일을 해준다
 # 보는법
 A: 검은색글씨-왼쪽 B: 녹색글씨-왼쪽 서버: 검은색글씨-오른쪽
+![](https://github.com/spckce/SPChat/blob/master/IMG_3082.JPG)
+![](https://github.com/spckce/SPChat/blob/master/IMG_3083.JPG)
+![](https://github.com/spckce/SPChat/blob/master/IMG_3084.JPG)
