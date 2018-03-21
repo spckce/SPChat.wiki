@@ -4,23 +4,31 @@ https://nodejs.org/api/https.html
 
 1. self-certified certificate 생성
 
-`sudo openssl genrsa -des3 -out server.key 2048`
+`openssl genrsa 1024 > key.pem`
 
-`sudo openssl req -new -key server.key -out server.csr`
+`openssl req -x509 -new -key key.pem > key-cert.pem`
 
 2. 코드에서 해당 certificate 불러오도록 수정 (/home/pi/wonseon/webrtc-web/step-05/index.js)
 
-`const options = {
-    8     key: fs.readFileSync('key.pem'),
-    9     cert: fs.readFileSync('key-cert.pem')
-   10 }
- 
-   14 var fileServer = new(nodeStatic.Server)();
-   15 var app = https.createServer(options, (req, res) => {
-   16 //  res.writeHead(200);
-   17 //  res.end('hello world\n');
-   18     fileServer.serve(req, res);
-   19 }).listen(8088);`
+```javascript
+var os = require('os');
+var nodeStatic = require('node-static');
+var https = require('https');
+var fs = require('fs');
+const options = {
+    key: fs.readFileSync('key.pem'),
+    cert: fs.readFileSync('key-cert.pem')
+}
+
+var socketIO = require('socket.io');
+
+var fileServer = new(nodeStatic.Server)();
+var app = https.createServer(options, (req, res) => {
+//  res.writeHead(200);
+//  res.end('hello world\n');
+    fileServer.serve(req, res);
+}).listen(8088);
+```
 
 3. 클라이언트에서 열린 포트로 접근: https://218.209.57.53:8088 (http에 s붙이는것 주의)
 
